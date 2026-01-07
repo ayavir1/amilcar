@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amilcar Ayaviri | Portafolio Audiovisual</title>
+    
+    <!-- Fuentes Google: Montserrat para un look moderno y limpio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos (FontAwesome CDN para iconos ligeros) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES CSS (Fácil personalización) --- */
+        :root {
+            --bg-color: #050505;       /* Negro casi puro */
+            --bg-card: #121212;        /* Gris muy oscuro para tarjetas */
+            --text-main: #f0f0f0;      /* Blanco suave */
+            --text-muted: #a0a0a0;     /* Gris para textos secundarios */
+            --accent: #D4AF37;         /* Dorado elegante */
+            --accent-hover: #b5952f;
+            --font-main: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+            --nav-height: 80px;
+        }
+
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILIDADES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent);
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(5, 5, 5, 0.9); /* Efecto vidrio oscuro */
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* --- HERO SLIDER --- */
+        #inicio {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active { opacity: 1; }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); /* Overlay oscuro */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- SERVICIOS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- PORTAFOLIO --- */
+        .portfolio-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            padding-bottom: 10px;
+            border-bottom: 2px solid transparent;
+            font-family: var(--font-main);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Estilos específicos para Items de Galería */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+            background: #222;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: grayscale(100%); /* Efecto artístico */
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        .overlay i { font-size: 2rem; color: var(--text-main); }
+
+        /* Videos (iFrames) */
+        .video-item iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Ocultar/Mostrar lógica */
+        .portfolio-section-content { display: none; animation: fadeIn 0.5s ease; }
+        .portfolio-section-content.active { display: grid; }
+
+        /* --- ARTÍCULOS --- */
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .article-card {
+            display: flex;
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent);
+            padding: 30px;
+            gap: 20px;
+            align-items: flex-start;
+            transition: var(--transition);
+        }
+
+        .article-card:hover {
+            background: #1a1a1a;
+        }
+
+        .article-icon {
+            font-size: 2rem;
+            color: var(--text-muted);
+            min-width: 50px;
+        }
+
+        .article-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .article-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- CONTACTO --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 0;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- LIGHTBOX --- */
+        #lightbox {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        #lightbox img {
+            max-height: 90vh;
+            max-width: 90vw;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        #lightbox-close {
+            position: absolute;
+            top: 30px; right: 30px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            
+            .hamburger { display: block; z-index: 1001; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0; right: 0;
+                height: 100vh;
+                width: 70%;
+                background: #000;
+                flex-direction: column;
+                justify-content: center;
+                transform: translateX(100%);
+                transition: transform 0.4s ease;
+                border-left: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active { transform: translateX(0); }
+            
+            .contact-wrapper { grid-template-columns: 1fr; }
+            
+            .article-card { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">AMILCAR <span>AYAVIRI</span></div>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio" onclick="toggleMenu()">Inicio</a></li>
+                    <li><a href="#servicios" onclick="toggleMenu()">Servicios</a></li>
+                    <li><a href="#portafolio" onclick="toggleMenu()">Portafolio</a></li>
+                    <li><a href="#articulos" onclick="toggleMenu()">Artículos</a></li>
+                    <li><a href="#contacto" onclick="toggleMenu()">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- INICIO (HERO SLIDER) -->
+    <section id="inicio">
+        <!-- Slides con imágenes de placeholder de alta calidad (temática oscura/arte) -->
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1722012312321-243b5c7f78b1?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1641736047534-afd0c9014a7c?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+
+        <div class="hero-content">
+            <h1>VISIÓN AUDIOVISUAL</h1>
+            <p>Especialista en producción audiovisual, fotografía artística y diseño gráfico. Capturando la esencia a través de la lente.</p>
+            <a href="#portafolio" class="btn">Ver Trabajo</a>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Servicios</h2>
+            <div class="services-grid">
+                <!-- Servicio 1 -->
+                <div class="service-card">
+                    <i class="fas fa-camera service-icon"></i>
+                    <h3>Fotografía Profesional</h3>
+                    <p>Sesiones de retrato, fotografía documental y fotografía de bodas.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="service-card">
+                    <i class="fas fa-film service-icon"></i>
+                    <h3>Producción de Video</h3>
+                    <p>Dirección, filmación y postproducción de piezas audiovisuales, videoclips y cortometrajes.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="service-card">
+                    <i class="fas fa-laptop-code service-icon"></i>
+                    <h3>Diseño gráfico e Ilustración</h3>
+                    <p>Diseño gráfico, ilustración vectorial y diagramación editorial aplicados a textos impresos y digitales interactivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO -->
+    <section id="portafolio" class="section-padding" style="background-color: #0a0a0a;">
+        <div class="container">
+            <h2 class="section-title">Portafolio</h2>
+            
+            <div class="portfolio-tabs">
+                <button class="tab-btn active" onclick="filterPortfolio('photos')">Fotografía</button>
+                <button class="tab-btn" onclick="filterPortfolio('videos')">Videos</button>
+            </div>
+
+            <!-- Galería de Fotos -->
+            <div id="photos-gallery" class="gallery-grid portfolio-section-content active">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1541538670337-c53313ad7c00?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto Fotográfico 1">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1767724092760-2f22f1657e3f?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto Fotográfico 2">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1641736047534-afd0c9014a7c?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto Fotográfico 3">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1767723685883-826589679b59?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto Fotográfico 4">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                 <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1560217930-ed5820aea22a?q=80&w=1335&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto Fotográfico 5">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                 <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1667043973356-e6f68259ee0d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto Fotográfico 6">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+
+            <!-- Galería de Videos (Embeds) -->
+            <div id="videos-gallery" class="gallery-grid portfolio-section-content">
+                <!-- Usando iframes de ejemplo (YouTube Placeholder) -->
+                <div class="gallery-item video-item">
+                     <iframe src="https://www.youtube.com/embed/7I0JYKPARXc?si=cNnW32bncquo_Eqh" title="Del Congreso republicano a la Asamblea Plurinacional" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="gallery-item video-item">
+                    <iframe src="https://player.vimeo.com/video/268662087?h=75a51f89c0" title="Video Placeholder 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="gallery-item video-item">
+                    <iframe src="https://player.vimeo.com/video/145874461?h=329ba2ec68" title="Video Placeholder 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ARTÍCULOS ACADÉMICOS -->
+    <section id="articulos" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Artículos Académicos</h2>
+            
+            <div class="articles-list">
+                <!-- Artículo 1 -->
+                <article class="article-card">
+                    <div class="article-icon"><i class="far fa-file-pdf"></i></div>
+                    <div class="article-content">
+                        <h3>Autoidentificación indígena y analfabetismo
+                            en Bolivia: desafíos para la inclusión y la
+                            ciudadanía</h3>
+                        <p>autoidentificación indígena y los niveles de analfabetismo en Bolivia a partir de los censos nacionales. Publicado en la Revista Debates Educativos del Ministerio de Educación.</p>
+                        <!-- Enlace simulado a PDF/Drive -->
+                        <a href="https://drive.google.com/file/d/1Jx6ge6SqLgbI_a0wV5jtSmw3oBY1bB_l/view?usp=sharing" class="read-more">Leer Publicación <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Artículo 2 -->
+                <article class="article-card">
+                    <div class="article-icon"><i class="far fa-file-pdf"></i></div>
+                    <div class="article-content">
+                        <h3>Comprensión lectora: más allá de la decodificación</h3>
+                        <p>El artículo examina la comprensión lectora desde una perspectiva amplia y crítica, superando la visión reduccionista centrada únicamente en la decodificación.</p>
+                        <a href="https://drive.google.com/file/d/1lDPUZlAO8FTVm67fpGplAVNtn6QDuIiB/view?usp=sharing" class="read-more">Leer publicación <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Artículo 3 -->
+                <article class="article-card">
+                    <div class="article-icon"><i class="far fa-file-pdf"></i></div>
+                    <div class="article-content">
+                        <h3>Metodologías para promover el pensamiento crítico en la educación</h3>
+                        <p>El pensamiento crítico se presenta como una herramienta esencial para que los estudiantes afronten los desafíos de un mundo digitalizado y lleno de información contradictoria.</p>
+                        <a href="https://drive.google.com/file/d/1mOIho6SFIfWSnFv64yTVtHQ87SypnOlf/view?usp=sharing" class="read-more">LEER PUBLICACIÓN <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Artículo 4 -->
+                <article class="article-card">
+                    <div class="article-icon"><i class="far fa-file-pdf"></i></div>
+                    <div class="article-content">
+                        <h3>Avances y desafíos de la evaluación integral en el Modelo Educativo Sociocomunitario Productivo</h3>
+                        <p>El artículo analiza la importancia de la evaluación en los procesos educativos y la evolución de los reglamentos de evaluación en el Subsistema de Educación Regular.</p>
+                        <!-- Enlace simulado a PDF/Drive -->
+                        <a href="https://drive.google.com/file/d/1kusR3ILe2Z8dIdVhX5ral7hn8M-Ezkgz/view?usp=sharing" class="read-more">Leer Publicación <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Artículo 5 -->
+                <article class="article-card">
+                    <div class="article-icon"><i class="far fa-file-pdf"></i></div>
+                    <div class="article-content">
+                        <h3>Nuevas herramientas tecnológicas en los textos escolares</h3>
+                        <p>El artículo analiza la evolución del concepto de texto escolar en la era digital, destacando la pérdida de la conexión emocional con los libros tradicionales y la influencia de la tecnología en su transformación.</p>
+                        <!-- Enlace simulado a PDF/Drive -->
+                        <a href="https://drive.google.com/file/d/1F-jQTDGON8N9q1Z_Q6bS19COGoLraGb2/view?usp=sharing" class="read-more">Leer Publicación <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section-padding" style="background-color: #080808;">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            
+            <form
+            action="https://formspree.io/f/xgovgkvb"
+            method="POST"
+          >
+            <label>
+              Tu correo electrónico:
+              <input type="email" name="email">
+            </label>
+            <label>
+              Cuéntame sobre tu proyecto:
+              <textarea name="message"></textarea>
+            </label>
+            <!-- your other form fields go here -->
+            <button type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Amilcar Ayaviri. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX (Ventana modal para fotos) -->
+    <div id="lightbox" onclick="closeLightbox(event)">
+        <span id="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Imagen ampliada">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. SLIDER HERO AUTOMÁTICO
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function changeSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        setInterval(changeSlide, 5000); // Cambia cada 5 segundos
+
+        // 2. FILTRO DE PORTAFOLIO (TABS)
+        function filterPortfolio(category) {
+            // Botones
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Contenido
+            document.querySelectorAll('.portfolio-section-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            if (category === 'photos') {
+                document.getElementById('photos-gallery').classList.add('active');
+            } else {
+                document.getElementById('videos-gallery').classList.add('active');
+            }
+        }
+
+        // 3. LIGHTBOX LÓGICA
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            const imgParams = element.querySelector('img').src;
+            // Para demo: usamos la misma imagen, en prod podrías usar data-fullsrc para alta resolución
+            lightboxImg.src = imgParams; 
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox(e) {
+            if (e.target !== lightboxImg) {
+                lightbox.style.display = 'none';
+            }
+        }
+
+        // 4. MENU RESPONSIVE
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if(window.innerWidth <= 768) {
+                navLinks.classList.toggle('active');
+            }
+        }
+
+        // 5. SIMULACIÓN DE FORMULARIO
+        function enviarFormulario(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Enviando...";
+            
+            setTimeout(() => {
+                btn.innerText = "¡Mensaje Enviado!";
+                btn.style.borderColor = "#4CAF50";
+                btn.style.color = "#4CAF50";
+                e.target.reset();
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.borderColor = "var(--accent)";
+                    btn.style.color = "var(--accent)";
+                }, 3000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
